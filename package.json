@@ -1,0 +1,36 @@
+{
+  "name": "elite-online-shop",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "email:tool": "node server/tools/emailTool.js",
+    "email:test": "node server/tools/emailTool.js test",
+    "email:verify": "node server/tools/emailTool.js verify",
+    "email:preview": "node server/tools/emailTool.js preview",
+    "sms:tool": "node server/tools/smsTool.js",
+    "sms:test": "node server/tools/smsTool.js test",
+    "sms:outbox": "node server/tools/smsTool.js outbox",
+    "test:sms": "node --test tests/smsTool.test.js",
+    "whatsapp:tool": "node server/tools/whatsappTool.js",
+    "whatsapp:send": "node server/tools/whatsappTool.js send",
+    "whatsapp:outbox": "node server/tools/whatsappTool.js outbox",
+    "test:whatsapp": "node --test tests/whatsappTool.test.js",
+    "test:weather": "node --test tests/weatherTool.test.js",
+    "test:translate": "node --test tests/translateTool.test.js",
+    "test:order-pricing": "node --test tests/orderPricing.test.js",
+    "test:payment": "node --test tests/paymentTool.test.js",
+    "test:email": "node --test tests/emailTool.test.js",
+    "test:chat-attachments": "node --test tests/chatAttachments.test.js",
+    "test:chat-context": "node --test tests/shopChatContext.test.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.8",
+    "mammoth": "^1.13.0",
+    "nodemailer": "^10.1.7",
+    "pdf-parse": "^1.1.1"
+  }
+}

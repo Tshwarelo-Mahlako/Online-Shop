@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f7f2">
+    <title>Admin dashboard — ELITE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="styles.css?v=admin-nav-fix">
+</head>
+<body>
+    <div class="announcement"><strong>Store management</strong> Products are saved to the shop catalog.</div>
+    <header class="header admin-header">
+        <nav class="nav admin-nav" aria-label="Admin navigation">
+            <div class="admin-brand-group">
+                <a class="brand" href="index.html" aria-label="Elite home">ELITE<span>SHOP</span></a>
+                <span class="admin-nav-badge">Admin</span>
+                <div class="nav-links admin-nav-links">
+                    <a href="#products">Products</a>
+                    <a href="index.html">View shop</a>
+                </div>
+            </div>
+            <div class="nav-actions admin-nav-actions">
+                <div class="admin-calendar-menu">
+                    <button class="admin-calendar-button" id="delivery-calendar-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="orders-menu"><i data-lucide="calendar-days" aria-hidden="true"></i><span>Orders Calendar</span></button>
+                    <div class="admin-calendar-dropdown" id="orders-menu" role="menu" aria-labelledby="delivery-calendar-button" hidden>
+                        <button type="button" role="menuitem" data-order-view="unshipped">Unshipped Orders</button>
+                        <button type="button" role="menuitem" data-order-view="in-transit">Orders In Transit</button>
+                        <button type="button" role="menuitem" data-order-view="delivered">Delivered Orders</button>
+                        <button type="button" role="menuitem" data-order-view="calendar">View Calendar</button>
+                        <button type="button" role="menuitem" data-order-view="times" id="orders-menu-times-btn">Operating &amp; Delivery Times</button>
+                    </div>
+                </div>
+                <button class="admin-calendar-button" id="purchase-history-button" type="button"><i data-lucide="receipt-text" aria-hidden="true"></i><span>Purchase History</span></button>
+                <div class="admin-calendar-menu admin-message-menu">
+                    <button class="admin-calendar-button" id="admin-message-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="admin-message-menu"><i data-lucide="messages-square" aria-hidden="true"></i><span>Message</span></button>
+                    <div class="admin-calendar-dropdown" id="admin-message-menu" role="menu" aria-labelledby="admin-message-button" hidden>
+                        <button type="button" role="menuitem" data-message-action="email">Email a customer</button>
+                        <button type="button" role="menuitem" data-message-action="sms">Send an SMS</button>
+                        <button type="button" role="menuitem" data-message-action="whatsapp">Send a WhatsApp</button>
+                        <button type="button" role="menuitem" data-message-action="kyliee">Kyliee customer inbox</button>
+                    </div>
+                </div>
+                <button class="admin-calendar-button" id="admin-diagnostics-button" type="button" aria-haspopup="dialog" aria-controls="admin-diagnostics-dialog"><i data-lucide="activity" aria-hidden="true"></i><span>Diagnostics</span></button>
+                <button class="admin-calendar-button" id="admin-customers-nav-button" type="button" aria-haspopup="dialog" aria-controls="admin-diagnostics-dialog"><i data-lucide="users" aria-hidden="true"></i><span>Customers</span></button>
+                <button class="admin-calendar-button" id="admin-times-button" type="button" aria-haspopup="dialog" aria-controls="admin-times-dialog"><i data-lucide="clock" aria-hidden="true"></i><span>Times</span></button>
+                <div class="admin-nav-divider" aria-hidden="true"></div>
+                <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode"><i data-lucide="moon" aria-hidden="true"></i></button>
+                <button class="admin-sign-out" id="admin-sign-out" type="button" title="Sign out"><i data-lucide="log-out" aria-hidden="true"></i><span>Sign out</span></button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="admin-main">
+        <section class="admin-hero" aria-labelledby="admin-title">
+            <div class="admin-hero-top">
+                <div class="admin-hero-intro">
+                    <div class="admin-hero-status-pill">
+                        <span class="admin-status-pulse"></span>
+                        <span>Executive Store Manager</span>
+                    </div>
+                    <h1 id="admin-title">Store Operations &amp; Intelligence</h1>
+                    <p class="admin-hero-subtext">Manage luxury catalog items, monitor customer activity, and fulfill pending orders in real time.</p>
+                </div>
+                <div class="admin-hero-quick-actions">
+                    <a href="#add-product-panel" class="admin-hero-action-pill is-primary"><i data-lucide="plus" aria-hidden="true"></i><span>Add Product</span></a>
+                    <button type="button" class="admin-hero-action-pill" id="hero-quick-orders-btn"><i data-lucide="calendar-days" aria-hidden="true"></i><span>Fulfillment</span></button>
+                    <button type="button" class="admin-hero-action-pill" id="hero-quick-customers-btn"><i data-lucide="users" aria-hidden="true"></i><span>Customers</span></button>
+                    <button type="button" class="admin-hero-action-pill" id="hero-quick-diag-btn"><i data-lucide="activity" aria-hidden="true"></i><span>System Health</span></button>
+                    <button type="button" class="admin-hero-action-pill" id="hero-quick-times-btn"><i data-lucide="clock" aria-hidden="true"></i><span>Times</span></button>
+                </div>
+            </div>
+
+            <div class="admin-kpi-grid" aria-label="Store Key Performance Indicators">
+                <div class="admin-kpi-card is-revenue">
+                    <div class="admin-kpi-header">
+                        <div class="admin-kpi-icon"><i data-lucide="trending-up" aria-hidden="true"></i></div>
+                        <span class="admin-kpi-tag">Total Sales</span>
+                    </div>
+                    <div class="admin-kpi-content">
+                        <span class="admin-kpi-label">Recorded Revenue</span>
+                        <div class="admin-kpi-value" id="kpi-total-revenue">R0.00</div>
+                        <span class="admin-kpi-meta" id="kpi-revenue-orders">From 0 completed orders</span>
+                    </div>
+                </div>
+
+                <div class="admin-kpi-card is-orders">
+                    <div class="admin-kpi-header">
+                        <div class="admin-kpi-icon"><i data-lucide="package" aria-hidden="true"></i></div>
+                        <span class="admin-kpi-tag">Fulfillment</span>
+                    </div>
+                    <div class="admin-kpi-content">
+                        <span class="admin-kpi-label">Pending / Unshipped</span>
+                        <div class="admin-kpi-value" id="kpi-unshipped-orders">0</div>
+                        <span class="admin-kpi-meta" id="kpi-orders-subtext">Ready for delivery dispatch</span>
+                    </div>
+                </div>
+
+                <div class="admin-kpi-card is-catalog">
+                    <div class="admin-kpi-header">
+                        <div class="admin-kpi-icon"><i data-lucide="shopping-bag" aria-hidden="true"></i></div>
+                        <span class="admin-kpi-tag">Catalog</span>
+                    </div>
+                    <div class="admin-kpi-content">
+                        <span class="admin-kpi-label">Live Products</span>
+                        <div class="admin-kpi-value" id="kpi-total-products">0</div>
+                        <span class="admin-kpi-meta" id="kpi-categories-count">In 0 categories</span>
+                    </div>
+                </div>
+
+                <div class="admin-kpi-card is-customers">
+                    <div class="admin-kpi-header">
+                        <div class="admin-kpi-icon"><i data-lucide="users" aria-hidden="true"></i></div>
+                        <span class="admin-kpi-tag">Audience</span>
+                    </div>
+                    <div class="admin-kpi-content">
+                        <span class="admin-kpi-label">Registered Customers</span>
+                        <div class="admin-kpi-value" id="kpi-total-customers">0</div>
+                        <span class="admin-kpi-meta" id="kpi-online-customers"><span class="kpi-live-dot"></span> 0 active online</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="admin-panel" id="add-product-panel" aria-labelledby="add-product-title">
+            <div class="admin-section-heading">
+                <div>
+                    <div class="eyebrow">The collection</div>
+                    <h2 id="add-product-title">Add a product</h2>
+                </div>
+                <div class="admin-panel-badge"><i data-lucide="sparkles" aria-hidden="true"></i><span>Saved directly to catalog</span></div>
+            </div>
+
+            <div class="admin-category-card">
+                <form class="category-form" id="category-form">
+                    <div class="category-form-header">
+                        <label for="new-category"><i data-lucide="folder-plus" aria-hidden="true"></i><span>Create a new category</span></label>
+                        <span class="product-image-help">Categories sync instantly with customer filter pills.</span>
+                    </div>
+                    <div class="category-form-controls">
+                        <input id="new-category" name="category" type="text" maxlength="40" placeholder="e.g. Lighting, Decor, Apparel..." required>
+                        <button type="submit" class="admin-btn-accent"><i data-lucide="plus" aria-hidden="true"></i><span>Add category</span></button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="admin-form-intro">
+                <i data-lucide="info" aria-hidden="true"></i>
+                <p class="product-options-help">Set at least one size and one color for every product. Customers can select these options before adding an item to their bag.</p>
+            </div>
+
+            <form class="product-form" id="product-form">
+                <label>Product name<input name="name" type="text" maxlength="80" placeholder="e.g. Ceramic Vase" required></label>
+                <label>Category<select name="category" data-product-category required></select></label>
+                <label>Price (R)<input name="price" type="number" min="0.01" step="0.01" placeholder="299.00" required></label>
+                <label>Items in stock<input name="stock" type="number" min="0" step="1" value="0" required></label>
+                <label>Badge <span class="optional-label">(optional)</span><input name="badge" type="text" maxlength="30" placeholder="e.g. BESTSELLER"></label>
+                <label>Available sizes <span class="optional-label">(comma-separated)</span><input name="sizes" type="text" maxlength="120" placeholder="e.g. S, M, L or One size" required></label>
+                <fieldset class="admin-color-fieldset product-form-wide">
+                    <legend>Available colors <span class="optional-label">(select all that apply)</span></legend>
+                    <div class="admin-color-palette" data-color-options></div>
+                </fieldset>
+                <label class="product-form-wide">Product picture<input name="image" type="file" accept="image/*" aria-describedby="product-image-help" required><span class="product-image-help" id="product-image-help">Choose an image from your device. It will be optimized before being saved to the database.</span></label>
+                <label class="product-form-wide">Image description<input name="alt" type="text" maxlength="160" placeholder="e.g. Minimalist matte ceramic vase on a wooden stand" required></label>
+                <div class="product-submit-row product-form-wide">
+                    <button class="primary-button product-submit" type="submit"><span>Add to collection</span><i data-lucide="plus" aria-hidden="true"></i></button>
+                </div>
+            </form>
+        </section>
+
+        <section class="admin-products" id="products" aria-labelledby="products-title">
+            <div class="admin-section-heading admin-products-heading">
+                <div>
+                    <div class="eyebrow">Available to customers</div>
+                    <h2 id="products-title">Your products</h2>
+                </div>
+                <div class="admin-products-toolbar">
+                    <div class="admin-search-wrapper">
+                        <i data-lucide="search" class="admin-search-icon" aria-hidden="true"></i>
+                        <input type="search" id="admin-product-search" class="admin-search-input" placeholder="Search by name, category..." aria-label="Search products">
+                    </div>
+                    <select id="admin-product-category-filter" class="admin-filter-select" aria-label="Filter products by category">
+                        <option value="">All Categories</option>
+                    </select>
+                    <span class="product-total" id="product-total">0 products</span>
+                </div>
+            </div>
+            <div class="admin-product-grid" id="admin-product-grid" aria-live="polite"></div>
+        </section>
+        <footer><a href="index.html" class="footer-brand">ELITE.</a><span>Thoughtful finds for wherever you call home.</span><span>© 2026 ELITE Shop</span></footer>
+    </main>
+    <dialog class="cart-dialog purchase-history-dialog" id="purchase-history-dialog" aria-labelledby="purchase-history-title">
+        <div class="cart-dialog-content">
+            <div class="cart-dialog-heading">
+                <div><div class="eyebrow">Customer purchases</div><h2 id="purchase-history-title">Purchase History</h2></div>
+                <button class="cart-close" id="purchase-history-close" type="button" aria-label="Close purchase history">&times;</button>
+            </div>
+            <div class="purchase-history-body">
+                <p class="cart-demo-notice" id="purchase-history-count" aria-live="polite">Loading saved orders...</p>
+                <div class="purchase-history-table-wrap">
+                    <table class="purchase-history-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Order</th>
+                                <th scope="col">Purchased item</th>
+                                <th scope="col">Price</th>
+                                <th scope="col">Qty</th>
+                                <th scope="col">Order total</th>
+                                <th scope="col">Customer</th>
+                                <th scope="col">Delivery address</th>
+                                <th scope="col">Delivery date</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Payment</th>
+                                <th scope="col">Cell number</th>
+                                <th scope="col">Email address</th>
+                                <th scope="col">Purchased</th>
+                            </tr>
+                        </thead>
+                        <tbody id="purchase-history-rows">
+                            <tr><td colspan="13">Loading saved orders...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="cart-dialog admin-message-dialog" id="admin-message-dialog" aria-labelledby="admin-message-title">
+        <div class="cart-dialog-content">
+            <div class="cart-dialog-heading">
+                <div><div class="eyebrow">Customer messaging</div><h2 id="admin-message-title">Send a message</h2></div>
+                <button class="cart-close" id="admin-message-close" type="button" aria-label="Close message composer">&times;</button>
+            </div>
+            <div class="delivery-calendar-body">
+                <p class="cart-demo-notice" id="admin-message-notice"></p>
+                <form class="admin-message-form" id="admin-message-form">
+                    <label>Channel
+                        <select id="admin-message-channel" required>
+                            <option value="email">Email</option>
+                            <option value="sms">SMS</option>
+                            <option value="whatsapp">WhatsApp</option>
+                        </select>
+                    </label>
+                    <label id="admin-message-email-field">Recipient email
+                        <input id="admin-message-email" type="email" maxlength="254" placeholder="customer@example.com">
+                    </label>
+                    <label id="admin-message-phone-field" hidden>Recipient cell number
+                        <input id="admin-message-phone" type="tel" maxlength="30" placeholder="e.g. 072 492 7020">
+                    </label>
+                    <label id="admin-message-subject-field">Subject
+                        <input id="admin-message-subject" type="text" maxlength="160" placeholder="Message from ELITE">
+                    </label>
+                    <label>Message
+                        <textarea id="admin-message-content" rows="5" maxlength="4096" required placeholder="Write your message..."></textarea>
+                    </label>
+                    <button class="primary-button" id="admin-message-send" type="submit">Send email</button>
+                </form>
+                <p class="admin-message-result" id="admin-message-result" role="status" aria-live="polite" hidden></p>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="cart-dialog delivery-calendar-dialog" id="delivery-calendar-dialog" aria-labelledby="delivery-calendar-title">
+        <div class="cart-dialog-content">
+            <div class="cart-dialog-heading">
+                <div><div class="eyebrow">Order schedule</div><h2 id="delivery-calendar-title">Orders Calendar</h2></div>
+                <button class="cart-close" id="delivery-calendar-close" type="button" aria-label="Close orders calendar">&times;</button>
+            </div>
+            <div class="delivery-calendar-body">
+                <p class="cart-demo-notice" id="delivery-calendar-notice">Order lists and status updates are stored in this browser. Shipping is not connected to a delivery carrier.</p>
+                <section class="orders-year-calendar" id="orders-year-calendar" aria-label="Orders by year">
+                    <div class="orders-year-heading">
+                        <button class="orders-year-nav" type="button" data-year-shift="-1" aria-label="Previous year">&lsaquo;</button>
+                        <h3 id="orders-calendar-year"></h3>
+                        <button class="orders-year-nav" type="button" data-year-shift="1" aria-label="Next year">&rsaquo;</button>
+                    </div>
+                    <ul class="orders-calendar-legend" aria-label="Order status key">
+                        <li><span class="orders-calendar-legend-dot unshipped" aria-hidden="true"></span>Not shipped yet</li>
+                        <li><span class="orders-calendar-legend-dot in-transit" aria-hidden="true"></span>In transit</li>
+                        <li><span class="orders-calendar-legend-dot delivered" aria-hidden="true"></span>Delivered</li>
+                    </ul>
+                    <div class="orders-calendar-months" id="orders-calendar-months"></div>
+                </section>
+                <h3 class="selected-calendar-date" id="selected-calendar-date"></h3>
+                <p class="delivery-results-count" id="delivery-results-count" aria-live="polite"></p>
+                <div class="delivery-order-list" id="delivery-order-list" aria-live="polite"></div>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="cart-dialog" id="admin-email-dialog" aria-labelledby="admin-email-title">
+        <div class="cart-dialog-content">
+            <div class="cart-dialog-heading">
+                <div><div class="eyebrow">Customer Messaging</div><h2 id="admin-email-title">Registration Email Tool</h2></div>
+                <button class="cart-close" id="admin-email-close" type="button" aria-label="Close email tool">&times;</button>
+            </div>
+            <div class="delivery-calendar-body">
+                <p class="cart-demo-notice">Every new customer automatically receives a welcome email upon registration. Use this tool to verify your email connection or test-send a registration message.</p>
+                <div style="margin-bottom: 16px; padding: 12px; background: #ffffff; border: 1px solid var(--line); border-radius: 4px;">
+                    <strong>Email Service Status:</strong>
+                    <div id="email-tool-status" style="margin-top: 6px; font-size: 13px; color: #515a53;">Checking status...</div>
+                </div>
+                <form id="admin-email-test-form" style="display: grid; gap: 10px;">
+                    <label>Test Recipient Name<input id="test-email-name" type="text" value="New Customer" required></label>
+                    <label>Test Recipient Email<input id="test-email-address" type="email" placeholder="customer@example.com" required></label>
+                    <button class="primary-button" id="test-email-send-button" type="submit" style="margin-top: 8px;">Send Test Registration Email</button>
+                </form>
+                <div id="email-test-result" style="margin-top: 14px; font-size: 13px; line-height: 1.5;" hidden></div>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="cart-dialog" id="admin-sms-dialog" aria-labelledby="admin-sms-title">
+        <div class="cart-dialog-content">
+            <div class="cart-dialog-heading">
+                <div><div class="eyebrow">Customer Messaging</div><h2 id="admin-sms-title">SMS Tool</h2></div>
+                <button class="cart-close" id="admin-sms-close" type="button" aria-label="Close SMS tool">&times;</button>
+            </div>
+            <div class="delivery-calendar-body">
+                <p class="cart-demo-notice">Send SMS notifications to customer cell numbers directly from the shop.</p>
+                <div style="margin-bottom: 14px; padding: 12px; background: #ffffff; border: 1px solid var(--line); border-radius: 4px; font-size: 13px;">
+                    <strong>Sender Phone (From):</strong> <span style="font-weight: 600; color: #166534;">+27724927020 (0724927020)</span>
+                </div>
+                <form id="admin-sms-form" style="display: grid; gap: 10px;">
+                    <label>Recipient Cell Number<input id="admin-sms-to" type="tel" value="0724927020" placeholder="e.g. 0724927020 or +27724927020" required></label>
+                    <label>Message Content
+                        <textarea id="admin-sms-message" rows="3" style="width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 3px; font-family: inherit; font-size: 12px; resize: vertical;" maxlength="160" required>Welcome to ELITE! Your customer account is active. Discover our latest collections at https://www.eliteshop.com</textarea>
+                    </label>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button type="button" class="account-mode-toggle" id="sms-tpl-welcome" style="font-size: 11px;">Template: Welcome</button>
+                        <button type="button" class="account-mode-toggle" id="sms-tpl-order" style="font-size: 11px;">Template: Order Update</button>
+                    </div>
+                    <button class="primary-button" id="admin-sms-send-btn" type="submit" style="margin-top: 6px;">Send SMS Message</button>
+                </form>
+                <div id="admin-sms-result" style="margin-top: 14px; font-size: 13px; line-height: 1.5;" hidden></div>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="cart-dialog" id="admin-whatsapp-dialog" aria-labelledby="admin-whatsapp-title">
+        <div class="cart-dialog-content">
+            <div class="cart-dialog-heading">
+                <div><div class="eyebrow">Customer Messaging</div><h2 id="admin-whatsapp-title">WhatsApp Tool</h2></div>
+                <button class="cart-close" id="admin-whatsapp-close" type="button" aria-label="Close WhatsApp tool">&times;</button>
+            </div>
+            <div class="delivery-calendar-body">
+                <p class="cart-demo-notice">Send a WhatsApp text message to a customer phone number. Without Cloud API credentials, messages are simulated and saved to the outbox.</p>
+                <p class="cart-demo-notice">Only message recipients who have opted in. Outside WhatsApp's 24-hour customer service window, use an approved message template.</p>
+                <form id="admin-whatsapp-form" style="display: grid; gap: 10px;">
+                    <label>Recipient Cell Number<input id="admin-whatsapp-to" type="tel" placeholder="e.g. 0724927020 or +27724927020" required></label>
+                    <label>Message Content
+                        <textarea id="admin-whatsapp-message" rows="4" style="width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 3px; font-family: inherit; font-size: 12px; resize: vertical;" maxlength="4096" required></textarea>
+                    </label>
+                    <button class="primary-button" id="admin-whatsapp-send-btn" type="submit" style="margin-top: 6px;">Send WhatsApp Message</button>
+                </form>
+                <div id="admin-whatsapp-result" style="margin-top: 14px; font-size: 13px; line-height: 1.5;" hidden></div>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="cart-dialog admin-diagnostics-dialog" id="admin-diagnostics-dialog" aria-labelledby="admin-diagnostics-title">
+        <div class="cart-dialog-content admin-diagnostics-dialog-content">
+            <div class="cart-dialog-heading">
+                <div>
+                    <div class="eyebrow">System Health & Customer Monitoring</div>
+                    <h2 id="admin-diagnostics-title">System Diagnostics</h2>
+                </div>
+                <button class="cart-close" id="admin-diagnostics-close" type="button" aria-label="Close diagnostics">&times;</button>
+            </div>
+            <div class="delivery-calendar-body admin-diagnostics-body">
+                <div class="admin-diagnostics-header">
+                    <div class="admin-diagnostics-summary">
+                        <span class="diagnostic-pulse-dot" id="diagnostic-overall-dot"></span>
+                        <div>
+                            <strong id="diagnostic-overall-status">Checking system health...</strong>
+                            <small id="diagnostic-last-updated">Initiating diagnostics</small>
+                        </div>
+                    </div>
+                    <button class="admin-diagnostic-refresh-btn" id="admin-diagnostic-refresh" type="button">
+                        <i data-lucide="refresh-cw" aria-hidden="true"></i><span>Refresh Diagnostics</span>
+                    </button>
+                </div>
+
+                <div class="admin-diag-tabs" role="tablist" aria-label="Diagnostics views">
+                    <button class="admin-diag-tab is-active" id="admin-diag-tab-overview" type="button" role="tab" aria-selected="true" aria-controls="admin-diag-panel-overview">
+                        <i data-lucide="activity" aria-hidden="true"></i>
+                        <span>Services & Health</span>
+                    </button>
+                    <button class="admin-diag-tab" id="admin-diag-tab-customers" type="button" role="tab" aria-selected="false" aria-controls="admin-diag-panel-customers">
+                        <i data-lucide="users" aria-hidden="true"></i>
+                        <span>Registered Customers</span>
+                        <span class="admin-diag-tab-badge" id="admin-diag-customers-tab-count">0</span>
+                    </button>
+                </div>
+
+                <div class="admin-diag-panel" id="admin-diag-panel-overview" role="tabpanel" aria-labelledby="admin-diag-tab-overview">
+                    <div class="admin-diagnostics-grid" id="admin-diagnostics-grid">
+                        <p style="grid-column: 1 / -1; padding: 20px; text-align: center; color: var(--muted); font-size: 12px;">Loading diagnostics...</p>
+                    </div>
+                </div>
+
+                <div class="admin-diag-panel" id="admin-diag-panel-customers" role="tabpanel" aria-labelledby="admin-diag-tab-customers" hidden>
+                    <div class="admin-diag-customers-stats">
+                        <div class="admin-diag-stat-pill">
+                            <span>Total Registered:</span>
+                            <strong id="diag-cust-stat-total">0</strong>
+                        </div>
+                        <div class="admin-diag-stat-pill is-online">
+                            <span class="online-indicator-dot"></span>
+                            <span>Online Now:</span>
+                            <strong id="diag-cust-stat-online">0</strong>
+                        </div>
+                        <div class="admin-diag-stat-pill is-offline">
+                            <span class="offline-indicator-dot"></span>
+                            <span>Offline:</span>
+                            <strong id="diag-cust-stat-offline">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="admin-diag-customers-toolbar">
+                        <div class="admin-diag-search-wrap">
+                            <i data-lucide="search" aria-hidden="true"></i>
+                            <input class="admin-diag-search-input" id="admin-diag-customer-search" type="search" placeholder="Search by name, email or phone..." autocomplete="off">
+                        </div>
+                        <div class="admin-diag-filter-pills" role="radiogroup" aria-label="Filter customer presence">
+                            <button class="admin-diag-filter-btn is-active" id="diag-filter-all" type="button" data-filter="all">All (<span id="diag-filter-count-all">0</span>)</button>
+                            <button class="admin-diag-filter-btn" id="diag-filter-online" type="button" data-filter="online">Online (<span id="diag-filter-count-online">0</span>)</button>
+                            <button class="admin-diag-filter-btn" id="diag-filter-offline" type="button" data-filter="offline">Offline (<span id="diag-filter-count-offline">0</span>)</button>
+                        </div>
+                        <button class="primary-button admin-diag-add-customer-btn" id="admin-diag-add-customer-btn" type="button">
+                            <i data-lucide="user-plus" aria-hidden="true"></i><span>Add Customer</span>
+                        </button>
+                    </div>
+
+                    <div class="admin-diag-customers-container" id="admin-diag-customers-list" role="feed" aria-label="Registered customer status list">
+                        <p class="admin-diag-empty-notice">Loading customers...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="cart-dialog admin-customer-dialog" id="admin-customer-dialog" aria-labelledby="admin-customer-dialog-title">
+        <div class="cart-dialog-content">
+            <div class="cart-dialog-heading">
+                <div>
+                    <div class="eyebrow" id="admin-customer-dialog-eyebrow">Customer Account</div>
+                    <h2 id="admin-customer-dialog-title">New Customer Account</h2>
+                </div>
+                <button class="cart-close" id="admin-customer-dialog-close" type="button" aria-label="Close dialog">&times;</button>
+            </div>
+            <div class="delivery-calendar-body">
+                <form id="admin-customer-form" style="display: grid; gap: 12px;">
+                    <input type="hidden" id="admin-cust-id" value="">
+                    <label>
+                        Full Name
+                        <input id="admin-cust-name" type="text" maxlength="120" placeholder="e.g. Sipho Sithole" required>
+                    </label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <label>
+                            Email Address
+                            <input id="admin-cust-email" type="email" maxlength="254" placeholder="customer@example.com" required>
+                        </label>
+                        <label>
+                            Cell / Phone
+                            <input id="admin-cust-phone" type="tel" maxlength="24" placeholder="e.g. 0724927020" required>
+                        </label>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <label>
+                            Date of Birth
+                            <input id="admin-cust-dob" type="date" required>
+                        </label>
+                        <label>
+                            Verification Status
+                            <select id="admin-cust-verified" style="width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); color: var(--ink); font-family: inherit; font-size: 13px;">
+                                <option value="1">Verified (Active)</option>
+                                <option value="0">Unverified (Pending)</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label id="admin-cust-password-wrap">
+                        <span id="admin-cust-password-label">Account Password</span>
+                        <input id="admin-cust-password" type="password" minlength="8" maxlength="128" placeholder="At least 8 characters">
+                        <small id="admin-cust-password-help" style="color: var(--muted); font-size: 11px; display: block; margin-top: 3px;">For new accounts, enter an initial password (min. 8 characters).</small>
+                    </label>
+                    <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px;">
+                        <button class="admin-diagnostic-refresh-btn" id="admin-cust-cancel-btn" type="button">Cancel</button>
+                        <button class="primary-button" id="admin-cust-save-btn" type="submit">Create Customer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="cart-dialog admin-customer-delete-dialog" id="admin-customer-delete-dialog" aria-labelledby="admin-cust-del-title">
+        <div class="cart-dialog-content">
+            <div class="cart-dialog-heading">
+                <div>
+                    <div class="eyebrow">Confirm Account Deletion</div>
+                    <h2 id="admin-cust-del-title">Delete Customer</h2>
+                </div>
+                <button class="cart-close" id="admin-customer-delete-close" type="button" aria-label="Close dialog">&times;</button>
+            </div>
+            <div class="delivery-calendar-body" style="display: flex; flex-direction: column; gap: 14px;">
+                <p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink);">
+                    Are you sure you want to permanently delete the account for <strong id="admin-cust-del-name"></strong> (<span id="admin-cust-del-email"></span>)?
+                </p>
+                <div style="padding: 10px 14px; background: #fff3e0; border: 1px solid #ffe0b2; border-radius: 6px; font-size: 12px; color: #b78103; line-height: 1.4;">
+                    <strong>Warning:</strong> This will delete their customer credentials, login access, and associated conversation history. Past order records will be preserved.
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px;">
+                    <button class="admin-diagnostic-refresh-btn" id="admin-cust-del-cancel" type="button">Cancel</button>
+                    <button class="primary-button" id="admin-cust-del-confirm" type="button" style="background: #c62828; border-color: #c62828; color: #ffffff;">Delete Account</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="cart-dialog admin-times-dialog" id="admin-times-dialog" aria-labelledby="admin-times-title">
+        <div class="cart-dialog-content admin-times-dialog-content">
+            <div class="cart-dialog-heading">
+                <div>
+                    <div class="eyebrow">Store &amp; Delivery Schedule</div>
+                    <h2 id="admin-times-title">Operating &amp; Delivery Times</h2>
+                </div>
+                <button class="cart-close" id="admin-times-close" type="button" aria-label="Close times dialog">&times;</button>
+            </div>
+            <div class="delivery-calendar-body admin-times-body">
+                <div class="admin-times-header">
+                    <div class="admin-times-clock-card">
+                        <div class="admin-times-clock-icon"><i data-lucide="clock" aria-hidden="true"></i></div>
+                        <div>
+                            <span class="admin-times-clock-label">Current South Africa Time (SAST)</span>
+                            <div class="admin-times-clock-val" id="admin-times-live-clock">--:--:--</div>
+                            <span class="admin-times-clock-sub" id="admin-times-live-date">Loading date...</span>
+                        </div>
+                    </div>
+                    <div class="admin-times-clock-options" aria-label="Clock Precision Formats">
+                        <span class="admin-times-clock-opt-label">Precision Clock:</span>
+                        <div class="admin-times-clock-btn-group">
+                            <button type="button" class="admin-clock-choice-btn" id="btn-clock-analogue">
+                                <i data-lucide="clock" aria-hidden="true"></i>
+                                <span>Analogue</span>
+                            </button>
+                            <button type="button" class="admin-clock-choice-btn" id="btn-clock-digital">
+                                <i data-lucide="timer" aria-hidden="true"></i>
+                                <span>Digital</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="admin-times-status-badge is-open" id="admin-times-status-badge">
+                        <span class="kpi-live-dot"></span>
+                        <strong id="admin-times-status-text">Store Open · Dispatch Active</strong>
+                    </div>
+                </div>
+
+                <!-- Clock Popup Overlay (Analogue & Digital with Hours, Minutes, Seconds, Milliseconds) -->
+                <div class="admin-clock-popup-overlay" id="admin-clock-popup-overlay" hidden>
+                    <div class="admin-clock-popup-card" id="admin-clock-popup-card">
+                        <div class="admin-clock-popup-head">
+                            <div>
+                                <span class="admin-clock-popup-eyebrow">Local Time Precision Display</span>
+                                <h3 id="admin-clock-popup-title">Analogue Local Time</h3>
+                            </div>
+                            <div class="admin-clock-popup-controls">
+                                <div class="admin-clock-mode-pills">
+                                    <button type="button" class="admin-clock-pill is-active" id="popup-mode-analogue">Analogue</button>
+                                    <button type="button" class="admin-clock-pill" id="popup-mode-digital">Digital</button>
+                                </div>
+                                <button type="button" class="admin-clock-popup-close-btn" id="admin-clock-popup-close" aria-label="Close clock popup">&times;</button>
+                            </div>
+                        </div>
+
+                        <div class="admin-clock-popup-body">
+                            <!-- Analogue View -->
+                            <div class="admin-analogue-view" id="admin-analogue-view">
+                                <div class="admin-analogue-clock-wrap">
+                                    <svg class="admin-analogue-svg" viewBox="0 0 200 200" width="190" height="190" aria-label="Analogue clock">
+                                        <circle cx="100" cy="100" r="94" class="clock-face-base" />
+                                        <circle cx="100" cy="100" r="88" class="clock-face-inner" />
+                                        <!-- Hour markings & numbers -->
+                                        <g class="clock-numbers">
+                                            <text x="100" y="32" text-anchor="middle">12</text>
+                                            <text x="138" y="42" text-anchor="middle">1</text>
+                                            <text x="165" y="70" text-anchor="middle">2</text>
+                                            <text x="175" y="105" text-anchor="middle">3</text>
+                                            <text x="165" y="140" text-anchor="middle">4</text>
+                                            <text x="138" y="168" text-anchor="middle">5</text>
+                                            <text x="100" y="178" text-anchor="middle">6</text>
+                                            <text x="62" y="168" text-anchor="middle">7</text>
+                                            <text x="35" y="140" text-anchor="middle">8</text>
+                                            <text x="25" y="105" text-anchor="middle">9</text>
+                                            <text x="35" y="70" text-anchor="middle">10</text>
+                                            <text x="62" y="42" text-anchor="middle">11</text>
+                                        </g>
+                                        <!-- Hands -->
+                                        <line id="analogue-hour-hand" x1="100" y1="100" x2="100" y2="52" class="clock-hand hour-hand" />
+                                        <line id="analogue-minute-hand" x1="100" y1="100" x2="100" y2="30" class="clock-hand minute-hand" />
+                                        <line id="analogue-second-hand" x1="100" y1="115" x2="100" y2="24" class="clock-hand second-hand" />
+                                        <circle cx="100" cy="100" r="5" class="clock-center-dot" />
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Digital Display Readout with Hours, Minutes, Seconds, Milliseconds -->
+                            <div class="admin-digital-readout-wrap" id="admin-digital-readout-wrap">
+                                <div class="admin-precision-time-boxes">
+                                    <div class="admin-time-unit-box">
+                                        <span class="admin-time-unit-val" id="clock-hours-val">00</span>
+                                        <span class="admin-time-unit-tag">Hours</span>
+                                    </div>
+                                    <span class="admin-time-colon">:</span>
+                                    <div class="admin-time-unit-box">
+                                        <span class="admin-time-unit-val" id="clock-minutes-val">00</span>
+                                        <span class="admin-time-unit-tag">Minutes</span>
+                                    </div>
+                                    <span class="admin-time-colon">:</span>
+                                    <div class="admin-time-unit-box">
+                                        <span class="admin-time-unit-val" id="clock-seconds-val">00</span>
+                                        <span class="admin-time-unit-tag">Seconds</span>
+                                    </div>
+                                    <span class="admin-time-colon is-dot">.</span>
+                                    <div class="admin-time-unit-box is-ms">
+                                        <span class="admin-time-unit-val" id="clock-ms-val">000</span>
+                                        <span class="admin-time-unit-tag">Milliseconds</span>
+                                    </div>
+                                </div>
+
+                                <div class="admin-clock-popup-meta">
+                                    <span id="admin-clock-local-date">Sunday, 25 October 2026</span>
+                                    <span class="admin-clock-dot-sep">·</span>
+                                    <span id="admin-clock-tz-name">Local Time</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-diag-tabs" role="tablist" aria-label="Times navigation views">
+                    <button class="admin-diag-tab is-active" id="admin-times-tab-schedule" type="button" role="tab" aria-selected="true" aria-controls="admin-times-panel-schedule">
+                        <i data-lucide="clock" aria-hidden="true"></i>
+                        <span>Operating &amp; Dispatch Windows</span>
+                    </button>
+                    <button class="admin-diag-tab" id="admin-times-tab-orders" type="button" role="tab" aria-selected="false" aria-controls="admin-times-panel-orders">
+                        <i data-lucide="calendar-clock" aria-hidden="true"></i>
+                        <span>Order Delivery Timestamps</span>
+                        <span class="admin-diag-tab-badge" id="admin-times-orders-tab-count">0</span>
+                    </button>
+                </div>
+
+                <div class="admin-diag-panel" id="admin-times-panel-schedule" role="tabpanel" aria-labelledby="admin-times-tab-schedule">
+                    <div class="admin-times-grid">
+                        <div class="admin-times-card">
+                            <div class="admin-times-card-head">
+                                <i data-lucide="sun" aria-hidden="true"></i>
+                                <strong>Morning Delivery Slot</strong>
+                                <span class="admin-times-pill">08:00 – 12:30</span>
+                            </div>
+                            <p class="admin-times-card-desc">First daily delivery wave for residential and commercial drop-offs.</p>
+                            <div class="admin-times-meta-row"><span>Driver Departure:</span><strong>07:45 SAST</strong></div>
+                            <div class="admin-times-meta-row"><span>Recipient Window:</span><strong>Morning (08:00–12:30)</strong></div>
+                        </div>
+
+                        <div class="admin-times-card">
+                            <div class="admin-times-card-head">
+                                <i data-lucide="sunset" aria-hidden="true"></i>
+                                <strong>Afternoon Delivery Slot</strong>
+                                <span class="admin-times-pill">12:30 – 17:00</span>
+                            </div>
+                            <p class="admin-times-card-desc">Second daily delivery wave for priority afternoon fulfillment.</p>
+                            <div class="admin-times-meta-row"><span>Driver Departure:</span><strong>12:15 SAST</strong></div>
+                            <div class="admin-times-meta-row"><span>Recipient Window:</span><strong>Afternoon (12:30–17:00)</strong></div>
+                        </div>
+
+                        <div class="admin-times-card">
+                            <div class="admin-times-card-head">
+                                <i data-lucide="truck" aria-hidden="true"></i>
+                                <strong>Dispatch Cutoff &amp; Lead Time</strong>
+                                <span class="admin-times-pill is-accent">14:00 Daily</span>
+                            </div>
+                            <p class="admin-times-card-desc">Orders confirmed before 14:00 enter the packaging queue immediately.</p>
+                            <div class="admin-times-meta-row"><span>Notice Rule:</span><strong>96 Hours Minimum Notice</strong></div>
+                            <div class="admin-times-meta-row"><span>Daily Cutoff:</span><strong>14:00 SAST</strong></div>
+                        </div>
+
+                        <div class="admin-times-card">
+                            <div class="admin-times-card-head">
+                                <i data-lucide="calendar-x" aria-hidden="true"></i>
+                                <strong>Non-Delivery Days &amp; Holidays</strong>
+                                <span class="admin-times-pill is-muted">Closed</span>
+                            </div>
+                            <p class="admin-times-card-desc">Couriers do not operate on weekends or official South African public holidays.</p>
+                            <div class="admin-times-meta-row"><span>Weekends:</span><strong>No Deliveries (Sat &amp; Sun)</strong></div>
+                            <div class="admin-times-meta-row"><span>Holidays:</span><strong>National SA Public Holidays</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-diag-panel" id="admin-times-panel-orders" role="tabpanel" aria-labelledby="admin-times-tab-orders" hidden>
+                    <div class="admin-times-orders-toolbar">
+                        <input type="search" id="admin-times-orders-search" class="admin-search-input" placeholder="Search orders by customer, reference, or date...">
+                        <span id="admin-times-orders-summary" class="product-total">0 orders scheduled</span>
+                    </div>
+                    <div class="admin-times-orders-list" id="admin-times-orders-list">
+                        <p style="padding: 20px; text-align: center; color: var(--muted); font-size: 12px;">Loading order delivery times...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+    <section class="chat-assistant admin-inbox" id="admin-chat-assistant" aria-label="Customer conversation inbox">
+        <div class="admin-inbox-panel" id="admin-chat-panel" hidden>
+            <div class="admin-inbox-heading">
+                <div><span class="chat-status-dot"></span><div><strong>Kyliee inbox</strong><small>Customer conversations</small></div></div>
+                <button class="chat-close" id="admin-chat-close" type="button" aria-label="Close customer conversations">&times;</button>
+            </div>
+            <div class="admin-inbox-layout">
+                <aside class="admin-inbox-sidebar" aria-label="Customer list">
+                    <label class="visually-hidden" for="admin-chat-search">Search customers</label>
+                    <input class="admin-inbox-search" id="admin-chat-search" type="search" placeholder="Search customers..." autocomplete="off">
+                    <div class="admin-inbox-customers" id="admin-chat-customers" aria-live="polite"></div>
+                </aside>
+                <section class="admin-inbox-conversation" aria-label="Selected customer conversation">
+                    <div class="admin-inbox-selected">
+                        <div id="admin-chat-selected">Select a customer to view their conversation.</div>
+                        <label class="admin-auto-toggle" id="admin-chat-auto-toggle" hidden><input id="admin-chat-auto-reply" type="checkbox"><span>Let Kyliee auto-reply</span></label>
+                    </div>
+                    <div class="admin-inbox-messages" id="admin-chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+                    <form class="admin-inbox-compose" id="admin-chat-form">
+                        <label class="visually-hidden" for="admin-chat-input">Reply to customer</label>
+                        <div class="admin-inbox-input-wrap">
+                            <div class="chat-emoji-picker admin-chat-emoji-picker">
+                                <button class="admin-chat-emoji-toggle" id="admin-chat-emoji-toggle" type="button" aria-label="Choose an emoji" aria-expanded="false" aria-controls="admin-chat-emoji-menu" title="Choose an emoji" disabled>😊</button>
+                                <div class="chat-emoji-menu admin-chat-emoji-menu" id="admin-chat-emoji-menu" role="group" aria-label="Choose an emoji" hidden></div>
+                            </div>
+                            <input id="admin-chat-input" name="message" type="text" maxlength="4096" placeholder="Write a reply..." autocomplete="off" disabled required>
+                            <button class="admin-chat-mic-button" id="admin-chat-mic-button" type="button" aria-label="Voice dictation" title="Voice dictation" disabled>
+                                <i data-lucide="mic" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <button class="admin-inbox-send" type="submit" aria-label="Send reply" disabled><i data-lucide="arrow-up" aria-hidden="true"></i></button>
+                    </form>
+                </section>
+            </div>
+        </div>
+        <button class="chat-launcher" id="admin-chat-launcher" type="button" aria-expanded="false" aria-controls="admin-chat-panel" aria-label="Open customer conversations">
+            <i data-lucide="messages-square" aria-hidden="true"></i><span>Customer chats</span><span class="chat-unread-badge" id="admin-chat-unread" hidden>0</span>
+        </button>
+    </section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="catalog.js" defer></script>
+    <script src="productPricing.js" defer></script>
+    <script src="admin.js?v=admin-times" defer></script>
+</body>
+</html>

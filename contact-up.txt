@@ -1,0 +1,11 @@
+{
+  "cell_number": "072 492 7020",
+  "email_address": "tshwarelo3@eliteshop.com",
+  "location": {
+    "city": "Witbank",
+    "suburb": "eMalahleni",
+    "region": "Nkangala",
+    "street_name": "14 Diederichs Street",
+    "postal_code": "1035"
+  }
+}

@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f7f2">
+    <title>ELITE DIGITAL MARKETPLACE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.14.0/mapbox-gl.css" rel="stylesheet">
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.14.0/mapbox-gl.js" defer></script>
+    <script src="/js/theme.js"></script>
+    <link rel="stylesheet" href="/css/styles.css?v=dark-mode">
+</head>
+<body>
+    <div class="announcement"><strong>R50 shipping</strong> · Free when your items and tax total R400 or more</div>
+    <header class="header">
+        <nav class="nav" aria-label="Main navigation">
+            <a class="brand" href="#top" aria-label="Elite home">ELITE<span> SHOP</span></a>
+            <div class="nav-links"><div class="nav-category-menu">
+                <button class="nav-category-button" id="categories-button" type="button" aria-expanded="false" aria-controls="nav-category-links">Categories <i data-lucide="chevron-down" aria-hidden="true"></i></button>
+                <div class="nav-category-dropdown" id="nav-category-links" aria-label="Product categories" hidden></div>
+            </div><a href="#shop" data-shop-filter="all">Shop all</a><a href="#shop" data-shop-filter="sale">Sales</a><a href="/admin.html#category-form" id="add-category-link" hidden>Add category</a><a href="#about">Our story</a><button class="nav-contact-button" id="contact-us-button" type="button"><i data-lucide="message-circle" aria-hidden="true"></i>Contact Us</button></div>
+            <div class="nav-actions">
+                <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode"><i data-lucide="moon" aria-hidden="true"></i></button>
+                <button class="icon-button" id="search-button" aria-label="Focus product search" title="Search"><i data-lucide="search"></i></button>
+                <button class="icon-button" id="cart-button" aria-label="Shopping bag, 0 items" title="Shopping bag"><i data-lucide="shopping-bag"></i><span class="cart-count" id="cart-count">0</span></button>
+                <button class="icon-button" id="wishlist-button" aria-label="Wishlist, 0 items" title="Wishlist"><i data-lucide="heart"></i><span class="cart-count wishlist-count" id="wishlist-count">0</span></button>
+                <div class="account-menu">
+                    <button class="icon-button" id="account-button" aria-label="Manage account" aria-expanded="false" aria-controls="account-dropdown" title="Manage account"><i data-lucide="user-round"></i></button>
+                    <div class="balance-menu">
+                        <button class="account-balance" id="account-balance" aria-label="Balance options" aria-expanded="false" aria-controls="balance-dropdown">Balance: R0,00</button>
+                        <div class="balance-dropdown" id="balance-dropdown" aria-label="Balance options" hidden>
+                            <p class="balance-menu-heading">Balance Options</p>
+                            <a class="balance-menu-item" href="#" id="balance-topup">Top up balance</a>
+                            <a class="balance-menu-item" href="#" id="balance-history">View transaction history</a>
+                            <a class="balance-menu-item" href="#" id="balance-withdraw">Withdraw funds</a>
+                        </div>
+    </div>
+    <dialog class="cart-dialog" id="balance-topup-dialog" aria-labelledby="balance-topup-title">
+        <div class="cart-dialog-content">
+            <div class="cart-dialog-heading">
+                <div><div class="eyebrow">Elite Credit</div><h2 id="balance-topup-title">Top up balance</h2></div>
+                <button class="cart-close" type="button" id="balance-topup-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="delivery-calendar-body">
+                <p class="cart-demo-notice">Add funds to your Elite Credit balance to pay for future purchases.</p>
+                <form id="balance-topup-form">
+                    <label>Amount (R)<input type="number" name="amount" min="10" max="10000" step="0.01" required placeholder="Enter amount"></label>
+                    <button class="primary-button" type="submit">Top up balance</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="cart-dialog" id="balance-history-dialog" aria-labelledby="balance-history-title">
+        <div class="cart-dialog-content">
+            <div class="cart-dialog-heading">
+                <div><div class="eyebrow">Elite Credit</div><h2 id="balance-history-title">Transaction history</h2></div>
+                <button class="cart-close" type="button" id="balance-history-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="delivery-calendar-body">
+                <div id="balance-transactions-list"></div>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="cart-dialog" id="balance-withdraw-dialog" aria-labelledby="balance-withdraw-title">
+        <div class="cart-dialog-content">
+            <div class="cart-dialog-heading">
+                <div><div class="eyebrow">Elite Credit</div><h2 id="balance-withdraw-title">Withdraw funds</h2></div>
+                <button class="cart-close" type="button" id="balance-withdraw-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="delivery-calendar-body">
+                <p class="cart-demo-notice">Withdraw funds from your Elite Credit balance to your bank account.</p>
+                <form id="balance-withdraw-form">
+                    <label>Amount (R)<input type="number" name="amount" min="10" max="10000" step="0.01" required placeholder="Enter amount"></label>
+                    <label>Bank account<input type="text" name="bankAccount" maxlength="50" required placeholder="Enter your bank account number"></label>
+                    <button class="primary-button" type="submit">Withdraw</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+                    </div>
+                    <div class="account-dropdown" id="account-dropdown" aria-label="Customer menu" hidden>
+                        <p class="account-menu-heading">Customer Menu</p>
+                        <p class="account-user" id="account-user" hidden></p>
+                        <form class="account-sign-in" id="account-sign-up">
+                            <p class="account-demo-notice">Create an account to continue to checkout. Your password is stored securely.</p>
+                            <label for="account-name">Full Names</label>
+                            <input id="account-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+                            <label for="account-sign-up-email">Email address</label>
+                            <input id="account-sign-up-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                            <label for="account-sign-up-password">Password</label>
+                            <input id="account-sign-up-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+                            <label for="account-confirm-password">Re-enter password</label>
+                            <input id="account-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required>
+                            <label for="account-phone">Cell number</label>
+                            <input id="account-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required>
+                            <label for="account-date-of-birth">Date of birth</label>
+                            <input id="account-date-of-birth" name="dateOfBirth" type="date" required>
+                            <button class="account-menu-submit" type="submit">Create account</button>
+                            <button class="account-mode-toggle" id="show-sign-in" type="button">Already have an account? Sign in</button>
+                        </form>
+                        <form class="account-sign-in" id="account-sign-in">
+                            <p class="account-demo-notice">Sign in with your registered email and password.</p>
+                            <label for="account-email">Email address</label>
+                            <input id="account-email" name="email" type="email" autocomplete="email" required>
+                            <label for="account-password">Password</label>
+                            <input id="account-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+                            <button class="account-menu-submit" type="submit">Sign in</button>
+                            <button class="account-mode-toggle" id="show-password-recovery" type="button">Forgot password?</button>
+                            <button class="account-mode-toggle" id="show-sign-up" type="button">New here? Create an account</button>
+                        </form>
+                        <form class="account-sign-in" id="account-email-verification" hidden>
+                            <p class="account-demo-notice">Enter the six-digit code we sent to your email address. The code expires in 15 minutes.</p>
+                            <label for="account-verification-email">Email address</label>
+                            <input id="account-verification-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                            <label for="account-verification-code">Verification code</label>
+                            <input id="account-verification-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required>
+                            <button class="account-menu-submit" type="submit">Verify email</button>
+                            <button class="account-mode-toggle" id="resend-verification-code" type="button">Resend verification code</button>
+                            <button class="account-mode-toggle" id="verification-back-to-sign-in" type="button">Back to sign in</button>
+                        </form>
+                        <form class="account-sign-in" id="account-password-recovery" hidden>
+                            <p class="account-demo-notice">Enter the email address for your account. We’ll send a password reset link if it exists.</p>
+                            <label for="account-recovery-email">Email address</label>
+                            <input id="account-recovery-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                            <button class="account-menu-submit" type="submit">Send recovery link</button>
+                            <button class="account-mode-toggle" id="recovery-back-to-sign-in" type="button">Back to sign in</button>
+                        </form>
+                        <form class="account-sign-in" id="account-password-reset" hidden>
+                            <p class="account-demo-notice">Choose a new password for your account.</p>
+                            <label for="account-new-password">New password</label>
+                            <input id="account-new-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+                            <label for="account-new-password-confirm">Re-enter new password</label>
+                            <input id="account-new-password-confirm" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+                            <button class="account-menu-submit" type="submit">Reset password</button>
+                            <button class="account-mode-toggle" id="reset-back-to-sign-in" type="button">Back to sign in</button>
+                        </form>
+                        <a class="account-menu-item" id="customer-account-link" href="/customer.html#account" hidden>My account</a>
+                        <a class="account-menu-item" id="customer-orders-link" href="/customer.html#orders" hidden>My orders</a>
+                        <a class="account-menu-item" id="admin-dashboard-link" href="/admin.html" hidden>Admin dashboard</a>
+                        <button class="account-menu-item" id="account-sign-out" type="button" hidden>Sign out</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <div class="eyebrow">The slower living edit</div>
+                <h1 id="hero-title">Good things.<br>Kept close.</h1>
+                <p>Considered objects for your home and the everyday. Made to feel good, made to last.</p>
+                <a class="primary-button" href="#shop">Explore the collection <i data-lucide="arrow-right"></i></a>
+            </div>
+            <div class="hero-photo" role="img" aria-label="Sunlit, thoughtfully furnished living space">
+                <div class="hero-note"><i></i> A little more considered</div>
+            </div>
+        </section>
+
+        <div class="benefits" aria-label="Shopping benefits">
+            <div class="benefit"><i data-lucide="package-check"></i><span>Free shipping on R400+ orders</span></div>
+            <div class="benefit"><i data-lucide="leaf"></i><span>Consciously chosen materials</span></div>
+            <div class="benefit"><i data-lucide="heart-handshake"></i><span>Small makers, always</span></div>
+        </div>
+
+        <section class="shop-section" id="shop" aria-labelledby="shop-title">
+            <div class="section-top">
+                <div><div class="eyebrow">Chosen for everyday</div><h2 id="shop-title">Find your new favorite</h2><p class="section-note">Useful, beautiful, and a pleasure to live with.</p></div>
+                <div class="shop-display-controls">
+                    <label class="product-search">Search
+                        <input type="text" id="product-search" placeholder="Search products..." aria-label="Search products" autocomplete="off">
+                        <div class="search-suggestions" id="search-suggestions" hidden></div>
+                    </label>
+                    <label class="product-sort">Sort products
+                        <select id="product-sort" aria-label="Sort products">
+                            <option value="featured">Featured</option>
+                            <option value="name-asc">Name: A to Z</option>
+                            <option value="name-desc">Name: Z to A</option>
+                            <option value="price-asc">Price: Low to high</option>
+                            <option value="price-desc">Price: High to low</option>
+                        </select>
+                    </label>
+                    <label class="product-filter">Price range
+                        <select id="price-filter" aria-label="Filter by price">
+                            <option value="all">All prices</option>
+                            <option value="0-500">Under R500</option>
+                            <option value="500-1000">R500 - R1,000</option>
+                            <option value="1000-2000">R1,000 - R2,000</option>
+                            <option value="2000-5000">R2,000 - R5,000</option>
+                            <option value="5000+">R5,000+</option>
+                        </select>
+                    </label>
+                    <div class="product-view-toggle" role="group" aria-label="Product view">
+                        <button type="button" class="product-view-button is-active" data-product-view="grid" aria-label="Show products as a grid" aria-pressed="true" title="Grid view"><i data-lucide="grid-2x2"></i></button>
+                        <button type="button" class="product-view-button" data-product-view="list" aria-label="Show products as a list" aria-pressed="false" title="List view"><i data-lucide="list"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="newsletter" id="about" aria-label="Newsletter signup">
+            <div><h2>A good note, now and then.</h2><p>New finds, makers we love, and 10% off your first order.</p></div>
+            <form class="signup" id="signup-form"><input type="email" aria-label="Email address" placeholder="Your email address" required><button type="submit" aria-label="Subscribe"><i data-lucide="arrow-right"></i></button></form>
+        </section>
+
+        <footer><a href="#top" class="footer-brand">ELITE.</a><span>Thoughtful finds for wherever you call home.</span><span>© 2026 ELITE Shop</span></footer>
+    </main>
+    <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+        <div class="cart-dialog-content">
+            <div class="cart-dialog-heading">
+                <div><div class="eyebrow">Your selection</div><h2 id="cart-title">Shopping bag</h2></div>
+                <button class="cart-close" type="button" data-cart-close aria-label="Close shopping bag">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items" aria-live="polite"></div>
+            <div class="cart-summary">
+                <p class="cart-summary-row"><span>Items subtotal</span><strong id="cart-subtotal">R0.00</strong></p>
+                <p class="cart-summary-row"><span>Tax (15% of items)</span><strong id="cart-tax">R0.00</strong></p>
+                <p class="cart-summary-row"><span>Items Total (incl. VAT)</span><strong id="cart-items-total-incl-vat">R0.00</strong></p>
+                <p class="cart-summary-row"><span>Shipping</span><strong id="cart-shipping">R0.00</strong></p>
+                <p class="cart-summary-total"><span>Total</span><strong id="cart-total">R0.00</strong></p>
+                <p class="cart-demo-notice" id="cart-checkout-notice">Secure checkout is processed by PayFast. You will be redirected to PayFast to pay.</p>
+                <button class="primary-button cart-checkout" id="cart-checkout" type="button">Checkout</button>
+                <button class="primary-button cart-continue" type="button" data-cart-close>Continue shopping</button>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="cart-dialog checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+        <div class="cart-dialog-content">
+            <div class="cart-dialog-heading">
+                <div><div class="eyebrow">Almost yours</div><h2 id="checkout-title">Checkout</h2></div>
+                <button class="cart-close" type="button" data-checkout-close aria-label="Close checkout">&times;</button>
+            </div>
+            <form class="checkout-form" id="checkout-form">
+                <div class="checkout-price-summary" aria-label="Order cost breakdown">
+                    <p><span>Items subtotal</span><strong id="checkout-subtotal">R0.00</strong></p>
+                    <p><span>Tax (15% of items)</span><strong id="checkout-tax">R0.00</strong></p>
+                    <p><span>Items Total (incl. VAT)</span><strong id="checkout-items-total-incl-vat">R0.00</strong></p>
+                    <p><span>Shipping</span><strong id="checkout-shipping">R0.00</strong></p>
+                    <p class="checkout-grand-total"><span>Total</span><strong id="checkout-total">R0.00</strong></p>
+                </div>
+                <section class="checkout-items" aria-labelledby="checkout-items-title">
+                    <h3 id="checkout-items-title">Your items</h3>
+                    <div id="checkout-items-list"></div>
+                </section>
+                <p class="cart-demo-notice" id="checkout-payment-notice">Your payment is processed securely by PayFast. The selected delivery date is a request and must be confirmed by the shop.</p>
+                <label>Full name<input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+                <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+                <div class="delivery-date-field">
+                    <label for="delivery-date-display">Preferred delivery date</label>
+                    <input id="delivery-date-display" type="text" placeholder="Choose a date" autocomplete="off" aria-haspopup="dialog" aria-expanded="false" aria-controls="delivery-date-calendar" readonly required>
+                    <input id="delivery-date" name="deliveryDate" type="hidden">
+                    <div class="delivery-date-calendar" id="delivery-date-calendar" role="dialog" aria-label="Choose preferred delivery date" hidden>
+                        <div class="delivery-date-calendar-heading">
+                            <button class="delivery-date-month-nav" id="delivery-date-previous" type="button" aria-label="Previous month">&lsaquo;</button>
+                            <strong id="delivery-date-month" aria-live="polite"></strong>
+                            <button class="delivery-date-month-nav" id="delivery-date-next" type="button" aria-label="Next month">&rsaquo;</button>
+                        </div>
+                        <div class="delivery-date-calendar-grid" id="delivery-date-grid" role="group" aria-label="Available delivery dates"></div>
+                        <p class="delivery-date-calendar-note">At least 96 hours’ notice is required. Weekends and South African public holidays are unavailable.</p>
+                    </div>
+                </div>
+                <label>Delivery address<input name="address" type="text" autocomplete="street-address" maxlength="200" required></label>
+                <div class="checkout-location-fields">
+                    <label>City<input name="city" type="text" autocomplete="address-level2" maxlength="100" required></label>
+                    <label>Postal code<input name="postalCode" type="text" autocomplete="postal-code" maxlength="20" required></label>
+                </div>
+                <section class="delivery-map-preview" id="delivery-map-preview" aria-labelledby="delivery-map-title" hidden>
+                    <h3 id="delivery-map-title">Delivery location</h3>
+                    <p id="delivery-map-status" role="status" aria-live="polite">Choose your delivery location on the map.</p>
+                    <button class="secondary-button delivery-map-open" id="delivery-map-open" type="button">Choose location on map</button>
+                    <div class="delivery-map-canvas" id="delivery-map-canvas" role="application" aria-label="Interactive delivery location map" hidden></div>
+                    <p class="delivery-map-help">Click the map or drag the pin to set your delivery location. Confirm the address fields before checkout.</p>
+                </section>
+                <fieldset class="payment-method-fieldset">
+                    <legend>Payment method</legend>
+                    <label class="payment-method-option">
+                        <input type="radio" name="paymentMethod" value="card" checked>
+                        <span>Card payment (PayFast)</span>
+                    </label>
+                    <label class="payment-method-option">
+                        <input type="radio" name="paymentMethod" value="balance" id="payment-balance">
+                        <span>Elite Credit</span>
+                        <span class="balance-display" id="checkout-balance-display">Balance: R0,00</span>
+                    </label>
+                </fieldset>
+                <button class="primary-button checkout-submit" id="checkout-submit" type="submit">Continue to secure payment</button>
+            </form>
+            <div class="checkout-confirmation" id="checkout-confirmation" role="status" hidden>
+                <i data-lucide="circle-check"></i>
+                <h3>Order received</h3>
+                <p>Your order reference is <strong id="checkout-order-reference"></strong>.</p>
+                <p id="checkout-payment-status"></p>
+                <p>Requested delivery date: <strong id="checkout-delivery-date"></strong>. This date is a request and is not booked or confirmed.</p>
+                <p id="checkout-email-status" role="status" aria-live="polite"></p>
+                <div class="invoice-actions">
+                    <button class="primary-button" id="checkout-view-invoice" type="button">View invoice</button>
+                    <button class="secondary-button" id="checkout-download-invoice" type="button">Download invoice</button>
+                    <button class="secondary-button" id="checkout-print-invoice" type="button">Print invoice</button>
+                    <button class="secondary-button" id="checkout-email-invoice-again" type="button" hidden>Email invoice again</button>
+                    <button class="primary-button checkout-done" type="button" data-checkout-close>Continue shopping</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="cart-dialog invoice-dialog" id="invoice-dialog" aria-labelledby="invoice-title">
+        <div class="cart-dialog-content">
+            <div class="cart-dialog-heading">
+                <div><div class="eyebrow">ELITE Shop</div><h2 id="invoice-title">Invoice</h2></div>
+                <button class="cart-close" type="button" data-invoice-close aria-label="Close invoice">&times;</button>
+            </div>
+            <div class="invoice-content" id="invoice-content"></div>
+            <div class="invoice-actions">
+                <button class="primary-button" id="invoice-download" type="button">Download invoice</button>
+                <button class="secondary-button" id="invoice-print" type="button">Print / Save as PDF</button>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="cart-dialog product-detail-dialog" id="product-detail-dialog" aria-labelledby="product-detail-title">
+        <div class="cart-dialog-content">
+            <div class="cart-dialog-heading">
+                <div><div class="eyebrow">Make it yours</div><h2 id="product-detail-title">Product details</h2></div>
+                <button class="cart-close" type="button" data-product-close aria-label="Close product details">&times;</button>
+            </div>
+            <div class="product-detail-tabs" role="tablist" aria-label="Product media">
+                <button type="button" role="tab" aria-selected="true" id="tab-pictures" data-product-tab="pictures">Pictures</button>
+                <button type="button" role="tab" aria-selected="false" id="tab-videos" data-product-tab="videos">Videos</button>
+            </div>
+            <div class="product-detail-content" id="product-detail-content"></div>
+        </div>
+    </dialog>
+    <dialog class="cart-dialog wishlist-dialog" id="wishlist-dialog" aria-labelledby="wishlist-title">
+        <div class="cart-dialog-content">
+            <div class="cart-dialog-heading">
+                <div><div class="eyebrow">Saved for later</div><h2 id="wishlist-title">Wishlist</h2></div>
+                <button class="cart-close" type="button" data-wishlist-close aria-label="Close wishlist">&times;</button>
+            </div>
+            <div class="wishlist-items" id="wishlist-items" aria-live="polite"></div>
+        </div>
+    </dialog>
+    <dialog class="cart-dialog contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
+        <div class="cart-dialog-content">
+            <div class="cart-dialog-heading">
+                <div><div class="eyebrow">A little help goes a long way</div><h2 id="contact-title">Let’s talk</h2></div>
+                <button class="cart-close" type="button" data-contact-close aria-label="Close contact details">&times;</button>
+            </div>
+            <div class="contact-intro">
+                <span class="contact-intro-icon"><i data-lucide="message-circle-heart" aria-hidden="true"></i></span>
+                <div>
+                    <h3>We’re here to help</h3>
+                    <p>Questions about an order or something you’ve found? Reach out using the details below.</p>
+                </div>
+            </div>
+            <div class="contact-details" id="contact-details" aria-live="polite">
+                <p>Loading contact details...</p>
+            </div>
+            <section class="contact-socials" aria-labelledby="contact-socials-title">
+                <h3 id="contact-socials-title">Connect with us</h3>
+                <div class="contact-social-links">
+                    <span class="contact-social-icon" role="img" aria-label="Facebook" title="Facebook">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a5 5 0 0 0-5 5v3H6v4h3v6h4v-6h3l1-4h-4V9a1 1 0 0 1 1-1Z"/></svg>
+                    </span>
+                    <span class="contact-social-icon" role="img" aria-label="Twitter" title="Twitter">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 5.9a8 8 0 0 1-2.4.7 4.2 4.2 0 0 0 1.8-2.3 8.4 8.4 0 0 1-2.7 1 4.2 4.2 0 0 0-7.2 3.8 12 12 0 0 1-8.7-4.4 4.2 4.2 0 0 0 1.3 5.6 4 4 0 0 1-1.9-.5v.1a4.2 4.2 0 0 0 3.4 4.1 4 4 0 0 1-1.9.1 4.2 4.2 0 0 0 3.9 2.9A8.4 8.4 0 0 1 1 18.7a11.8 11.8 0 0 0 6.4 1.9c7.7 0 11.9-6.4 11.9-11.9v-.5A8.5 8.5 0 0 0 22 5.9Z"/></svg>
+                    </span>
+                    <a class="contact-social-icon" id="contact-whatsapp-link" href="#" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.3-4.7A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="M8.5 7.8c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.8 1.8c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4 0 .7.5.9 1.3 1.6 2.2 2.1.3.1.5.2.7-.1l.8-.9c.2-.2.4-.2.7-.1l1.8.9c.3.1.4.3.3.6-.1.7-.6 1.4-1.3 1.7-.6.3-1.4.4-2.2.1-.5-.1-1.1-.4-1.9-.8-1.3-.7-2.3-1.8-3.1-3-.2-.4-.6-1.1-.6-1.8 0-.8.4-1.6.8-2Z"/></svg>
+                    </a>
+                    <span class="contact-social-icon" role="img" aria-label="Instagram" title="Instagram">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="contact-social-dot" cx="17.5" cy="6.7" r="1"/></svg>
+                    </span>
+                </div>
+            </section>
+            <p class="contact-footer"><i data-lucide="heart" aria-hidden="true"></i> Thoughtful things, thoughtful service.</p>
+        </div>
+    </dialog>
+    <section class="chat-assistant" id="chat-assistant" aria-label="ELITE shopping assistant">
+        <button class="chat-launcher" id="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Open chat assistant">
+            <i data-lucide="message-circle" aria-hidden="true"></i><span>Chat with us</span><span class="chat-unread-badge" id="chat-unread" hidden>0</span>
+        </button>
+        <div class="chat-panel" id="chat-panel" hidden>
+            <div class="chat-heading">
+                <div><span class="chat-status-dot"></span><div><strong>Kyliee</strong><small>Your ELITE shopping assistant</small></div></div>
+                <button class="chat-close" id="chat-close" type="button" aria-label="Close chat assistant">&times;</button>
+            </div>
+            <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+                <p class="chat-message assistant-message">Hi, I’m Kyliee! Ask me about products, prices, sales, stock, shipping, weather forecasts, or ask me to translate into languages like isiZulu, isiXhosa, Afrikaans, and more. Sign in to share this conversation with the ELITE team.</p>
+                <button class="chat-product-link chat-track-button" type="button" data-chat-track>Track an order</button>
+            </div>
+            <form class="chat-form" id="chat-form">
+                <div class="chat-attachment-queue" id="chat-attachment-queue" aria-live="polite" hidden></div>
+                <label class="visually-hidden" for="chat-input">Your message</label>
+                <label class="chat-attach-button" for="chat-attachment-input" aria-label="Attach pictures or documents" title="Attach pictures or documents">
+                    <i data-lucide="paperclip" aria-hidden="true"></i>
+                    <span class="visually-hidden">Attach pictures or documents</span>
+                </label>
+                <input class="chat-file-input visually-hidden" id="chat-attachment-input" type="file" accept="image/jpeg,image/png,image/gif,image/webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown,text/csv,application/json,.md" multiple>
+                <div class="chat-emoji-picker">
+                    <button class="chat-emoji-toggle" id="chat-emoji-toggle" type="button" aria-label="Choose an emoji" aria-expanded="false" aria-controls="chat-emoji-menu">😊</button>
+                    <div class="chat-emoji-menu" id="chat-emoji-menu" role="group" aria-label="Choose an emoji" hidden></div>
+                </div>
+                <div class="chat-translate-picker">
+                    <button class="chat-translate-toggle" id="chat-translate-toggle" type="button" aria-label="Translate options" aria-expanded="false" aria-controls="chat-translate-menu" title="Translate language">🌐</button>
+                    <div class="chat-translate-menu" id="chat-translate-menu" role="group" aria-label="Translate to language" hidden>
+                        <strong>Translate to</strong>
+                        <button type="button" data-lang="isiZulu">isiZulu (Zulu)</button>
+                        <button type="button" data-lang="isiXhosa">isiXhosa (Xhosa)</button>
+                        <button type="button" data-lang="Afrikaans">Afrikaans</button>
+                        <button type="button" data-lang="Sepedi">Sepedi (Northern Sotho)</button>
+                        <button type="button" data-lang="Setswana">Setswana</button>
+                        <button type="button" data-lang="Sesotho">Sesotho</button>
+                        <button type="button" data-lang="English">English</button>
+                        <button type="button" data-lang="French">French</button>
+                        <button type="button" data-lang="Portuguese">Portuguese</button>
+                        <button type="button" data-lang="Spanish">Spanish</button>
+                    </div>
+                </div>
+                <input id="chat-input" name="message" type="text" maxlength="300" placeholder="Type a message..." autocomplete="off">
+                <button type="submit" aria-label="Send message"><i data-lucide="arrow-up" aria-hidden="true"></i></button>
+            </form>
+        </div>
+    </section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <button id="test-game-btn" style="display: none; position: fixed; bottom: 10px; right: 10px; padding: 10px 20px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; z-index: 100; font-size: 14px;">Test Offline Game</button>
+
+    <div id="offline-game-container" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #1a1a2e; z-index: 9999;">
+        <canvas id="offline-game-canvas" style="display: block; width: 100%; height: 100%;"></canvas>
+        <div id="offline-game-ui" style="position: absolute; top: 20px; left: 20px; color: white; font-size: 24px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); z-index: 10;">Points: <span id="offline-points">0</span></div>
+        <div id="offline-message" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white; z-index: 10;">
+            <h1 style="font-size: 32px; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">No Internet Connection</h1>
+            <p style="font-size: 18px; opacity: 0.9; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">Play while we reconnect...</p>
+        </div>
+        <div id="game-over-screen" style="display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white; z-index: 30; background: rgba(0,0,0,0.8); padding: 40px; border-radius: 20px;">
+            <h1 style="font-size: 48px; margin-bottom: 20px; color: #ff4444;">GAME OVER</h1>
+            <p style="font-size: 24px; margin-bottom: 30px;">Score: <span id="final-score">0</span></p>
+            <button id="restart-btn" style="padding: 15px 40px; font-size: 20px; background: #4CAF50; color: white; border: none; border-radius: 10px; cursor: pointer;">Play Again</button>
+        </div>
+        <button id="left-btn" style="position: absolute; bottom: 30px; left: 30px; width: 70px; height: 70px; border-radius: 50%; background: rgba(0, 100, 255, 0.7); border: 3px solid #fff; color: white; font-size: 30px; font-weight: bold; cursor: pointer; z-index: 20; user-select: none; -webkit-user-select: none; touch-action: manipulation;">←</button>
+        <button id="right-btn" style="position: absolute; bottom: 30px; left: 120px; width: 70px; height: 70px; border-radius: 50%; background: rgba(0, 100, 255, 0.7); border: 3px solid #fff; color: white; font-size: 30px; font-weight: bold; cursor: pointer; z-index: 20; user-select: none; -webkit-user-select: none; touch-action: manipulation;">→</button>
+        <button id="accelerator-btn" style="position: absolute; bottom: 30px; right: 120px; width: 70px; height: 70px; border-radius: 50%; background: rgba(0, 255, 0, 0.7); border: 3px solid #fff; color: white; font-size: 14px; font-weight: bold; cursor: pointer; z-index: 20; user-select: none; -webkit-user-select: none; touch-action: manipulation;">GO</button>
+        <button id="brake-btn" style="position: absolute; bottom: 30px; right: 30px; width: 70px; height: 70px; border-radius: 50%; background: rgba(255, 0, 0, 0.7); border: 3px solid #fff; color: white; font-size: 14px; font-weight: bold; cursor: pointer; z-index: 20; user-select: none; -webkit-user-select: none; touch-action: manipulation;">STOP</button>
+    </div>
+
+    <script src="/js/catalog.js" defer></script>
+    <script src="/js/deliveryDates.js" defer></script>
+    <script src="/js/productPricing.js" defer></script>
+    <script src="/js/orderPricing.js" defer></script>
+    <script src="/js/script.js?v=category-filter" defer></script>
+</body>
+</html>
